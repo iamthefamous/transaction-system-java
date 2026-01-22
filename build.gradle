@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.revolut.prep'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. JUnit 5 (The Testing Engine)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // 2. AssertJ (Fluent Assertions - makes tests readable)
+    testImplementation 'org.assertj:assertj-core:3.24.2'
+
+    // 3. Mockito (For mocking dependencies)
+    testImplementation 'org.mockito:mockito-core:5.8.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.8.0'
+}
+
+test {
+    useJUnitPlatform()
+}
