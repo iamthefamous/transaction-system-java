@@ -1,10 +1,13 @@
 package com.revolut.prep;
 
 import java.util.UUID;
+import java.util.concurrent.locks.ReentrantLock;
 
 public class Wallet {
     private final UUID id;
     private Money balance;
+
+    private final ReentrantLock lock = new ReentrantLock();
 
     public Wallet(UUID id, String currency) {
         this.id = id;
@@ -12,16 +15,26 @@ public class Wallet {
     }
 
     public Money getBalance() {
-        return balance;
+        lock.lock();
+        try {
+            return balance;
+        } finally {
+            lock.unlock();
+        }
     }
 
     public void deposit(Money amount) {
         if (amount.amount().signum() <= 0) {
             throw new IllegalArgumentException("Deposit amount must be positive");
         }
-        this.balance = this.balance.add(amount);
-    }
 
+        lock.lock();
+        try {
+            this.balance = this.balance.add(amount);
+        } finally {
+            lock.unlock();
+        }
+    }
     public void withdraw(Money amount) {
         if (amount.amount().signum() <= 0) {
             throw new IllegalArgumentException("Withdrawal amount must be positive");
@@ -29,6 +42,12 @@ public class Wallet {
         if (!this.balance.isGreaterThanOrEqual(amount)) {
             throw new InsufficientFundsException("Insufficient funds");
         }
-        this.balance = this.balance.subtract(amount);
+
+        lock.lock();
+        try {
+            this.balance = this.balance.subtract(amount);
+        } finally{
+            lock.unlock();
+        }
     }
 }
