@@ -1,17 +1,21 @@
 package com.revolut.prep;
 
+import com.revolut.prep.exception.InsufficientFundsException;
+
 import java.util.UUID;
 import java.util.concurrent.locks.ReentrantLock;
 
 public class Wallet {
     private final UUID id;
     private Money balance;
+    private long version ;
 
     private final ReentrantLock lock = new ReentrantLock();
 
     public Wallet(UUID id, String currency) {
         this.id = id;
         this.balance = Money.zero(currency);
+        this.version = 0;
     }
 
     public Money getBalance() {
@@ -21,6 +25,10 @@ public class Wallet {
         } finally {
             lock.unlock();
         }
+    }
+
+    public void incrementVersion() {
+        this.version ++;
     }
 
     public void deposit(Money amount) {
@@ -49,5 +57,12 @@ public class Wallet {
         } finally{
             lock.unlock();
         }
+    }
+
+    public long getVersion(){
+        return version;
+    }
+    public UUID getId() {
+        return id;
     }
 }

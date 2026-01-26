@@ -1,5 +1,6 @@
 package com.revolut.prep;
 
+import com.revolut.prep.exception.InsufficientFundsException;
 import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.UUID;

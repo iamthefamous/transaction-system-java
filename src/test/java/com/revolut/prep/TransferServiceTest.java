@@ -34,10 +34,10 @@ class TransferServiceTest {
 
         Wallet receiver = new Wallet(receiverID, "USD");
 
-        when(repository.findByID(senderID)).thenReturn(Optional.of(sender));
-        when(repository.findByID(receiverID)).thenReturn(Optional.of(receiver));
+        when(repository.findById(senderID)).thenReturn(Optional.of(sender));
+        when(repository.findById(receiverID)).thenReturn(Optional.of(receiver));
 
-        transferService.transfer(senderID, receiverID, new Money(new BigDecimal("20"), "USD"));
+        transferService.transfer(UUID.randomUUID(), senderID, receiverID, new Money(new BigDecimal("20"), "USD"));
 
 
         assertThat(sender.getBalance().amount()).isEqualByComparingTo("80");
@@ -52,7 +52,7 @@ class TransferServiceTest {
         UUID id = UUID.randomUUID();
         Money amount = new Money(new BigDecimal("100"), "USD");
 
-        assertThatThrownBy(() -> transferService.transfer(id, id, amount))
+        assertThatThrownBy(() -> transferService.transfer(UUID.randomUUID(),id, id, amount))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Cannot Transfer to the same account");
     }

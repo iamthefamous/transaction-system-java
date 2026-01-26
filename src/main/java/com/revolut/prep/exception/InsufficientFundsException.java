@@ -1,4 +1,4 @@
-package com.revolut.prep;
+package com.revolut.prep.exception;
 
 public class InsufficientFundsException extends RuntimeException{
     public InsufficientFundsException(String message){
