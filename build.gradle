@@ -20,6 +20,10 @@ dependencies {
     // 3. Mockito (For mocking dependencies)
     testImplementation 'org.mockito:mockito-core:5.8.0'
     testImplementation 'org.mockito:mockito-junit-jupiter:5.8.0'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.9' // Allows seeing logs in tests
 }
 
 test {
